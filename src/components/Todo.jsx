@@ -1,11 +1,9 @@
 import { ref, computed, watchEffect } from 'vue';
+import { useStorage } from '../utils/hooks';
 
 function useTodos() {
     let title = ref("");
-    let todos = ref(JSON.parse(localStorage.getItem('todos') || '[]'));
-    watchEffect(() => {
-        localStorage.setItem('todos', JSON.stringify(todos.value))
-    })
+    let todos=useStorage('todos',[]);
     function addTodo() {
         if(!title.value) return;
         todos.value.push({
